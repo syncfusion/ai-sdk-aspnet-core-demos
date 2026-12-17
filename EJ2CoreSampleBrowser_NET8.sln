@@ -1,0 +1,25 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.8.34112.27
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EJ2CoreSampleBrowser_NET8", "EJ2CoreSampleBrowser_NET8.csproj", "{232CC18B-126A-42FC-8EE2-78BAE7306B86}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{232CC18B-126A-42FC-8EE2-78BAE7306B86}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{232CC18B-126A-42FC-8EE2-78BAE7306B86}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{232CC18B-126A-42FC-8EE2-78BAE7306B86}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{232CC18B-126A-42FC-8EE2-78BAE7306B86}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {38BA39D3-84FE-4B79-8C63-B8BE288F05C7}
+	EndGlobalSection
+EndGlobal
