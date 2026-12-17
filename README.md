@@ -50,8 +50,8 @@ You can instead set the credentials on the server as environment variables. [`.e
 | --- | --- |
 | Azure OpenAI | `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_DEPLOYMENT` |
 | OpenAI | `OPENAI_API_KEY`, `OPENAI_MODEL` |
-| Anthropic | `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL` |
-| Google Gemini | `GEMINI_API_KEY`, `GEMINI_MODEL` |
+| Anthropic | `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`, optional `ANTHROPIC_ENDPOINT` (for an Azure AI Foundry resource, `https://<resource>.services.ai.azure.com`; `/anthropic` is added) |
+| Google Gemini | `GEMINI_API_KEY`, `GEMINI_MODEL`, optional `GEMINI_ENDPOINT` |
 | AWS Bedrock | `BEDROCK_ACCESS_KEY_ID`, `BEDROCK_SECRET_ACCESS_KEY`, `BEDROCK_REGION`, `BEDROCK_MODEL` |
 | Mistral | `MISTRAL_API_KEY`, `MISTRAL_MODEL` |
 | Ollama | `OLLAMA_ENDPOINT`, `OLLAMA_MODEL` |
