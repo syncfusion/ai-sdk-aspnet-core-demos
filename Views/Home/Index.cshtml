@@ -50,6 +50,10 @@
 </head>
 <body>
     <div id="root"></div>
+    <script>
+      // Behind a path base (e.g. /aspnetcore) root-relative fetches must keep the prefix. No-op at "/".
+      (() => { const base = '@Url.Content("~/").TrimEnd('/')'; if (!base) return; const f = window.fetch; window.fetch = (u, o) => f(typeof u === 'string' && u[0] === '/' && u[1] !== '/' ? base + u : u, o); })();
+    </script>
     <script type="module" src="@Url.Content("~/browser/js/index.js")"></script>
 </body>
 </html>

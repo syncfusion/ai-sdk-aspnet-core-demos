@@ -19,6 +19,9 @@ builder.Services.ConfigureHttpJsonOptions(options => options.SerializerOptions.P
 
 var app = builder.Build();
 app.Services.GetRequiredService<Ej2Assets>().Check(app.Logger);
+// Hosted behind a reverse proxy under a sub-path (for example /aspnetcore): PathBase env var, X-Forwarded-* from the proxy. Unset locally.
+if (app.Configuration["PathBase"] is { Length: > 0 } pathBase) app.UsePathBase(pathBase);
+app.UseForwardedHeaders(CreateForwardedHeaders());
 app.UseStaticFiles();
 app.UseRouting();
 app.UseSameOriginApi();
@@ -28,3 +31,12 @@ app.MapSourceEndpoint();
 app.MapSampleModules();
 app.MapControllerRoute("default", "{controller=Home}/{action=Index}/{id?}");
 app.Run();
+
+// The reverse proxy (Cloudflare Worker) is the only way in, so its X-Forwarded-* headers are trusted.
+static ForwardedHeadersOptions CreateForwardedHeaders()
+{
+    var options = new ForwardedHeadersOptions { ForwardedHeaders = Microsoft.AspNetCore.HttpOverrides.ForwardedHeaders.XForwardedHost | Microsoft.AspNetCore.HttpOverrides.ForwardedHeaders.XForwardedProto };
+    options.KnownIPNetworks.Clear();
+    options.KnownProxies.Clear();
+    return options;
+}
