@@ -1,6 +1,6 @@
 # Syncfusion AI SDK Demos for ASP.NET Core
 
-A sample browser that shows the Syncfusion AI SDK for .NET running in an ASP.NET Core app. Every sample runs against a real AI provider that you connect. There is no demo mode and no scripted model.
+Samples that show the Syncfusion AI SDK for .NET running in an ASP.NET Core app. Every sample runs against a real AI provider that you connect. There is no demo mode and no scripted model.
 
 > **Upcoming release:** the Syncfusion AI SDK NuGet packages (`Syncfusion.AI.*`) come with the upcoming public release. Until they are published on nuget.org, restoring this project fails with a "package not found" (404) error. After the release, `dotnet restore` works with no extra setup.
 
