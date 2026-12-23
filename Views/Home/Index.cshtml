@@ -45,12 +45,30 @@
     <link rel="stylesheet" id="ej2-dark" href="@Url.Content("~/styles/material3-dark.css")" integrity="@Assets.Integrity("styles/material3-dark.css")" crossorigin="anonymous" media="not all" onerror="sfLoadFailed('styles/material3-dark.css', '@Want("styles/material3-dark.css")')" />
     <link rel="stylesheet" href="@Url.Content("~/browser/main.css")" />
     <link rel="stylesheet" href="@Url.Content("~/browser/shell.css")" />
-    @* One bundle with every EJ2 package on the global `ej` (44 MB); it must load before the app modules. *@
-    <script src="@Url.Content("~/scripts/ej2.min.js")" integrity="@Assets.Integrity("scripts/ej2.min.js")" crossorigin="anonymous" onerror="sfLoadFailed('scripts/ej2.min.js', '@Want("scripts/ej2.min.js")')"></script>
+    @* One bundle with every EJ2 package on the global `ej` (44 MB); deferred, so the page shows first; it still runs before the app modules. *@
+    <script defer src="@Url.Content("~/scripts/ej2.min.js")" integrity="@Assets.Integrity("scripts/ej2.min.js")" crossorigin="anonymous" onerror="sfLoadFailed('scripts/ej2.min.js', '@Want("scripts/ej2.min.js")')"></script>
     <ejs-scripts></ejs-scripts>
+    <!-- The saved theme, before the first paint; the app applies the same choice again when it starts. -->
+    <script>
+      (function () {
+        var c = 'system';
+        try { c = localStorage.getItem('sb-theme') || c; } catch (e) {}
+        var dark = c === 'dark' || (c !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.documentElement.classList.toggle('e-dark-mode', dark);
+      })();
+    </script>
 </head>
 <body>
-    <div id="root"></div>
+    <div id="root">
+        <div class="app boot" role="status" aria-label="Loading samples">
+          <div class="app-header"></div>
+          <div class="boot__body">
+            <div class="boot__card gen-skeleton"><span class="gen-skeleton__line" style="width: 40%"></span><span class="gen-skeleton__line" style="width: 75%"></span><span class="gen-skeleton__line" style="width: 85%"></span><span class="gen-skeleton__line" style="width: 70%"></span><span class="gen-skeleton__line" style="width: 60%"></span></div>
+            <div class="boot__card gen-skeleton"><span class="gen-skeleton__line" style="width: 35%"></span><span class="gen-skeleton__line" style="width: 60%"></span><span class="gen-skeleton__line" style="width: 90%"></span><span class="gen-skeleton__line" style="width: 80%"></span></div>
+          </div>
+        </div>
+    </div>
     <script>
       // Behind a path base (e.g. /aspnetcore) root-relative fetches must keep the prefix. No-op at "/".
       (() => { const base = '@Url.Content("~/").TrimEnd('/')'; if (!base) return; const f = window.fetch; window.fetch = (u, o) => f(typeof u === 'string' && u[0] === '/' && u[1] !== '/' ? base + u : u, o); 
